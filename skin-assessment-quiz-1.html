@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skin Assessment — Dr Kholiwe Sangweni</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --teal: #2a9d8f;
+    --teal-dark: #1e7268;
+    --teal-light: #e8f5f3;
+    --cream: #faf8f5;
+    --charcoal: #1c1c1c;
+    --mid: #666;
+    --border: #dde8e6;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  header {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px;
+    text-align: center;
+  }
+
+  header .practice-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--charcoal);
+  }
+
+  header .practice-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-top: 3px;
+  }
+
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--teal);
+    transition: width 0.4s ease;
+  }
+
+  .container {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* INTRO */
+  #intro {
+    text-align: center;
+    padding: 40px 20px 0;
+  }
+
+  .intro-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-size: 2rem;
+  }
+
+  #intro h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  #intro p {
+    color: var(--mid);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 32px;
+  }
+
+  .btn-primary {
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 40px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+  }
+
+  .btn-primary:hover { background: var(--teal-dark); }
+
+  /* QUIZ */
+  #quiz { display: none; padding-top: 32px; }
+
+  .step-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 10px;
+  }
+
+  .question-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 24px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .option {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    text-align: left;
+    transition: border-color 0.2s, background 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .option:hover { border-color: var(--teal); }
+
+  .option.selected {
+    border-color: var(--teal);
+    background: var(--teal-light);
+  }
+
+  .option-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    flex-shrink: 0;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .option.selected .option-dot {
+    border-color: var(--teal);
+    background: var(--teal);
+  }
+
+  .nav-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn-back {
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 50px;
+    padding: 14px 24px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    color: var(--mid);
+    transition: border-color 0.2s;
+  }
+
+  .btn-back:hover { border-color: var(--teal); }
+
+  .btn-next {
+    flex: 1;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+
+  .btn-next.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .btn-next.active:hover { background: var(--teal-dark); }
+
+  /* NAME FORM */
+  .name-input {
+    width: 100%;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    background: white;
+    outline: none;
+    margin-bottom: 28px;
+    transition: border-color 0.2s;
+  }
+
+  .name-input:focus { border-color: var(--teal); }
+
+  /* LOADING */
+  #loading { display: none; padding-top: 80px; text-align: center; }
+
+  .pulse-ring {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: 3px solid var(--teal-light);
+    border-top-color: var(--teal);
+    animation: spin 1s linear infinite;
+    margin: 0 auto 24px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  #loading p {
+    color: var(--mid);
+    font-size: 0.95rem;
+  }
+
+  /* RESULT */
+  #result { display: none; padding-top: 32px; }
+
+  .result-badge {
+    background: var(--teal-light);
+    border: 1.5px solid var(--teal);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .result-badge .skin-type {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--teal-dark);
+    margin-bottom: 4px;
+  }
+
+  .result-badge .skin-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--teal);
+  }
+
+  .result-section {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+
+  .result-section h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: var(--charcoal);
+  }
+
+  .result-section p, .result-section li {
+    font-size: 0.9rem;
+    color: var(--mid);
+    line-height: 1.65;
+  }
+
+  .result-section ul {
+    padding-left: 18px;
+  }
+
+  .result-section li { margin-bottom: 5px; }
+
+  .services-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .service-tag {
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 0.82rem;
+    font-weight: 500;
+  }
+
+  .cta-block {
+    background: var(--teal);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  .cta-block h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 8px;
+  }
+
+  .cta-block p {
+    color: rgba(255,255,255,0.8);
+    font-size: 0.88rem;
+    margin-bottom: 18px;
+  }
+
+  .btn-whatsapp {
+    background: white;
+    color: var(--teal-dark);
+    border: none;
+    border-radius: 50px;
+    padding: 14px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .btn-restart {
+    background: transparent;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-top: 12px;
+    text-decoration: underline;
+    display: block;
+    text-align: center;
+  }
+
+  .disclaimer {
+    font-size: 0.75rem;
+    color: var(--mid);
+    text-align: center;
+    margin-top: 20px;
+    line-height: 1.5;
+    padding: 0 10px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="practice-name">Dr Kholiwe Sangweni</div>
+  <div class="practice-sub">General Medicine &amp; Aesthetics</div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+<!-- INTRO -->
+<div id="intro" class="container">
+  <div class="intro-icon">✨</div>
+  <h1>Find Your Skin's Perfect Treatment</h1>
+  <p>Answer 6 quick questions and our AI will recommend the right aesthetic service for your skin — completely free, no commitment.</p>
+  <button class="btn-primary" onclick="startQuiz()">Start My Assessment →</button>
+  <p style="margin-top:16px; font-size:0.78rem; color:var(--mid);">Takes less than 2 minutes</p>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="container">
+  <div class="step-label" id="stepLabel">Question 1 of 6</div>
+  <div class="question-text" id="questionText"></div>
+  <div class="options" id="optionsContainer"></div>
+  <div id="nameInputWrapper" style="display:none">
+    <input class="name-input" type="text" id="nameInput" placeholder="Enter your first name" oninput="checkNameInput()">
+  </div>
+  <div class="nav-row">
+    <button class="btn-back" id="backBtn" onclick="prevStep()" style="display:none">← Back</button>
+    <button class="btn-next" id="nextBtn" onclick="nextStep()">Continue →</button>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading" class="container">
+  <div class="pulse-ring"></div>
+  <p>Analysing your skin profile…</p>
+</div>
+
+<!-- RESULT -->
+<div id="result" class="container"></div>
+
+<script>
+const questions = [
+  {
+    id: "name",
+    text: "First, what's your name?",
+    type: "text"
+  },
+  {
+    id: "skin_type",
+    text: "How does your skin usually feel by midday?",
+    options: [
+      { label: "Oily and shiny all over", value: "oily" },
+      { label: "Tight and dry in places", value: "dry" },
+      { label: "Oily in T-zone, dry elsewhere", value: "combination" },
+      { label: "Mostly normal and balanced", value: "normal" },
+      { label: "Easily irritated or red", value: "sensitive" }
+    ]
+  },
+  {
+    id: "main_concern",
+    text: "What's your biggest skin concern right now?",
+    options: [
+      { label: "Dark spots or uneven tone", value: "pigmentation" },
+      { label: "Acne or frequent breakouts", value: "acne" },
+      { label: "Fine lines or dull texture", value: "aging" },
+      { label: "Unwanted fat or body concern", value: "body" },
+      { label: "Hair thinning or loss", value: "hair" },
+      { label: "Weight management", value: "weight" }
+    ]
+  },
+  {
+    id: "duration",
+    text: "How long have you been dealing with this concern?",
+    options: [
+      { label: "Just started noticing it", value: "new" },
+      { label: "A few months", value: "months" },
+      { label: "Over a year", value: "long" },
+      { label: "Most of my life", value: "always" }
+    ]
+  },
+  {
+    id: "tried_before",
+    text: "Have you tried any treatments before?",
+    options: [
+      { label: "No, this would be my first time", value: "first" },
+      { label: "Only home products / skincare", value: "home" },
+      { label: "Some clinic treatments before", value: "some" },
+      { label: "I've had regular treatments", value: "experienced" }
+    ]
+  },
+  {
+    id: "budget",
+    text: "How do you prefer to approach treatment?",
+    options: [
+      { label: "Start with one session, see results", value: "single" },
+      { label: "A package over a few weeks", value: "package" },
+      { label: "Long-term maintenance plan", value: "longterm" },
+      { label: "Just need professional advice first", value: "consult" }
+    ]
+  }
+];
+
+let current = 0;
+let answers = {};
+
+function startQuiz() {
+  document.getElementById('intro').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  renderStep();
+}
+
+function renderStep() {
+  const q = questions[current];
+  const total = questions.length;
+  const progress = ((current + 1) / total) * 100;
+  document.getElementById('progressFill').style.width = progress + '%';
+  document.getElementById('stepLabel').textContent = `Question ${current + 1} of ${total}`;
+  document.getElementById('questionText').textContent = q.text;
+  document.getElementById('backBtn').style.display = current > 0 ? 'block' : 'none';
+
+  const container = document.getElementById('optionsContainer');
+  const nameWrapper = document.getElementById('nameInputWrapper');
+  const nextBtn = document.getElementById('nextBtn');
+
+  container.innerHTML = '';
+  nameWrapper.style.display = 'none';
+  nextBtn.className = 'btn-next';
+
+  if (q.type === 'text') {
+    nameWrapper.style.display = 'block';
+    document.getElementById('nameInput').value = answers['name'] || '';
+    checkNameInput();
+  } else {
+    q.options.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'option' + (answers[q.id] === opt.value ? ' selected' : '');
+      btn.innerHTML = `<span class="option-dot"></span>${opt.label}`;
+      btn.onclick = () => selectOption(q.id, opt.value, btn);
+      container.appendChild(btn);
+    });
+    if (answers[q.id]) nextBtn.classList.add('active');
+  }
+}
+
+function selectOption(qId, value, el) {
+  answers[qId] = value;
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  document.getElementById('nextBtn').classList.add('active');
+}
+
+function checkNameInput() {
+  const val = document.getElementById('nameInput').value.trim();
+  const btn = document.getElementById('nextBtn');
+  if (val.length > 1) {
+    btn.classList.add('active');
+    answers['name'] = val;
+  } else {
+    btn.classList.remove('active');
+  }
+}
+
+function nextStep() {
+  if (current < questions.length - 1) {
+    current++;
+    renderStep();
+  } else {
+    submitQuiz();
+  }
+}
+
+function prevStep() {
+  if (current > 0) {
+    current--;
+    renderStep();
+  }
+}
+
+function submitQuiz() {
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('loading').style.display = 'block';
+  document.getElementById('progressFill').style.width = '100%';
+
+  // Simulate a brief "analysing" moment for feel
+  setTimeout(() => {
+    const result = generateRecommendation(answers);
+    showResult(result);
+  }, 1800);
+}
+
+function generateRecommendation(a) {
+  const name = a.name || 'there';
+  const concern = a.main_concern;
+  const skin = a.skin_type;
+  const duration = a.duration;
+  const tried = a.tried_before;
+  const preference = a.budget;
+
+  // ── Skin profile sentence ──────────────────────────────────────────────────
+  const skinDescriptions = {
+    oily:        'Your skin tends to produce excess sebum, leaving it shiny and prone to congestion throughout the day.',
+    dry:         'Your skin struggles to retain moisture, often feeling tight or rough — especially in cooler or air-conditioned environments.',
+    combination: 'You have a classic combination skin profile: an oily T-zone paired with drier cheeks that need balancing care.',
+    normal:      'Your skin is generally well-balanced — a great foundation that still benefits from targeted, preventative treatments.',
+    sensitive:   'Your skin is reactive and easily irritated, which means any treatment plan should prioritise calming and barrier-strengthening ingredients.'
+  };
+
+  const durationNote = {
+    new:    'You\'ve only recently started noticing this concern, making it an ideal time to address it before it becomes more established.',
+    months: 'A few months in, your concern is at a stage where consistent, targeted treatment delivers the best results.',
+    long:   'Having dealt with this for over a year, a structured treatment programme will be key to achieving lasting improvement.',
+    always: 'This is a long-standing concern for you — a comprehensive, personalised plan is the most effective path forward.'
+  };
+
+  const skin_profile = `${skinDescriptions[skin] || 'You have a unique skin profile that benefits from a personalised approach.'} ${durationNote[duration] || ''}`;
+
+  // ── Service recommendations by main concern ────────────────────────────────
+  const serviceMap = {
+    pigmentation: {
+      services: ['Melasma / Pigmentation Management', 'Medical Grade Chemical Peels', 'Microneedling'],
+      why: 'Pigmentation and uneven skin tone respond exceptionally well to a combination of targeted peels and microneedling, which work together to resurface the skin and reduce melanin overproduction. Dr Kholiwe\'s specialised melasma protocols are designed specifically for deeper skin tones, ensuring safe, effective brightening without risk of post-inflammatory hyperpigmentation.',
+      tips: [
+        'Apply SPF 30+ every morning — sun exposure is the number one trigger for pigmentation',
+        'Use a gentle, non-stripping cleanser to avoid aggravating sensitivity',
+        'Incorporate a Vitamin C serum in your morning routine to support brightening between treatments'
+      ]
+    },
+    acne: {
+      services: ['Acne Management', 'Medical Grade Chemical Peels', 'Microneedling'],
+      why: 'Active acne and post-acne scarring require a two-pronged approach: controlling breakouts at the source while resurfacing the skin to fade marks left behind. Medical-grade peels accelerate cell turnover to clear congestion, while Dr Kholiwe\'s acne management protocols address the underlying hormonal or bacterial triggers for longer-lasting results.',
+      tips: [
+        'Avoid touching or picking at breakouts — this significantly worsens scarring and prolongs healing',
+        'Choose non-comedogenic (oil-free) moisturiser and SPF daily',
+        'Cleanse twice daily with a gentle salicylic acid or niacinamide cleanser'
+      ]
+    },
+    aging: {
+      services: ['Microneedling', 'Medical Grade Chemical Peels', 'Glow Drips'],
+      why: 'Fine lines, dullness and texture concerns are best addressed through treatments that stimulate collagen production and accelerate skin renewal. Microneedling creates controlled micro-channels that trigger your skin\'s natural healing response, producing firmer, smoother skin over time — and Glow Drips support this from the inside out with essential vitamins and antioxidants.',
+      tips: [
+        'Prioritise SPF every day — UV exposure is responsible for up to 80% of visible skin ageing',
+        'Add a retinol or retinoid product to your evening routine to support cell turnover',
+        'Stay well hydrated and consider a Vitamin C serum to brighten and protect your skin'
+      ]
+    },
+    body: {
+      services: ['Lipolysis (Fat Dissolving Injections)', 'Medical Weight Loss', 'Glow Drips'],
+      why: 'Stubborn fat deposits that resist diet and exercise respond well to Lipolysis, which uses targeted injections to break down fat cells in specific areas. Combined with Dr Kholiwe\'s medical weight loss programme, you\'ll get both localised contouring and a supported, sustainable approach to overall body composition.',
+      tips: [
+        'Maintain consistent hydration — at least 2 litres of water daily supports fat metabolism',
+        'Incorporate regular movement (even light walking) to enhance treatment results',
+        'Reduce processed sugar and alcohol intake in the weeks around your treatment for best outcomes'
+      ]
+    },
+    hair: {
+      services: ['Hairline Restoration', 'Glow Drips', 'Immune Booster Drip'],
+      why: 'Hair thinning and loss can have multiple causes — hormonal, nutritional, or stress-related — and Dr Kholiwe\'s hairline restoration programme is designed to address the root cause alongside stimulating regrowth. Nutritional support via Glow and Immune Drips provides the building blocks your hair follicles need to thrive.',
+      tips: [
+        'Avoid tight hairstyles that place tension on the hairline, as this can worsen thinning',
+        'Ensure your diet includes adequate iron, zinc and biotin — deficiencies are a common hair loss trigger',
+        'Use a gentle, sulphate-free shampoo to avoid further scalp irritation'
+      ]
+    },
+    weight: {
+      services: ['Medical Weight Loss', 'Lipolysis (Fat Dissolving Injections)', 'Glow Drips'],
+      why: 'Dr Kholiwe\'s medical weight loss programme combines clinical oversight with personalised nutrition and lifestyle guidance to support sustainable results — not just quick fixes. For areas of stubborn localised fat, Lipolysis can complement your progress, and Glow Drips help maintain energy and vitality throughout your journey.',
+      tips: [
+        'Keep a simple food diary — awareness of eating patterns is one of the most effective weight management tools',
+        'Prioritise sleep: poor sleep raises hunger hormones and makes weight loss significantly harder',
+        'Build in at least 30 minutes of movement daily, even gentle walking counts'
+      ]
+    }
+  };
+
+  // ── Urgency message based on preference ───────────────────────────────────
+  const urgencyMap = {
+    single:   'A single session is a wonderful way to experience the results firsthand — book a consultation and we\'ll find the right starting point for you.',
+    package:  'A structured package over a few weeks gives your skin time to respond and compound its results — Dr Kholiwe will tailor a plan that fits your timeline.',
+    longterm: 'A long-term maintenance plan is one of the best investments you can make in your skin — reach out and let\'s build a programme around your goals.',
+    consult:  'A professional consultation is always the perfect first step — it\'s completely low-pressure and gives you expert clarity on the best path forward.'
+  };
+
+  // ── Adjustments for skin type + concern overlaps ──────────────────────────
+  let rec = serviceMap[concern] || serviceMap['pigmentation'];
+
+  // If sensitive skin + chemical peels recommended, add a note to why
+  if (skin === 'sensitive' && rec.services.includes('Medical Grade Chemical Peels')) {
+    rec = { ...rec, why: rec.why + ' Because your skin is sensitive, Dr Kholiwe will select a gentle peel formulation and monitor your skin\'s response carefully to ensure a comfortable experience.' };
+  }
+
+  // If first-time patient, soften the entry point
+  const firstTimerNote = (tried === 'first')
+    ? ' As this would be your first clinic treatment, Dr Kholiwe will walk you through every step so you feel completely informed and at ease.'
+    : '';
+
+  return {
+    greeting: `Welcome, ${name}!`,
+    skin_profile,
+    recommended_services: rec.services,
+    why: rec.why + firstTimerNote,
+    home_tips: rec.tips,
+    urgency: urgencyMap[preference] || urgencyMap['consult']
+  };
+}
+
+function showResult(r) {
+  document.getElementById('loading').style.display = 'none';
+  const el = document.getElementById('result');
+  el.style.display = 'block';
+
+  const serviceTags = r.recommended_services.map(s => `<span class="service-tag">${s}</span>`).join('');
+  const tips = r.home_tips.map(t => `<li>${t}</li>`).join('');
+
+  const waMsg = encodeURIComponent(`Hi Dr Kholiwe, I just completed the skin assessment and was recommended: ${r.recommended_services.join(', ')}. I'd like to book a consultation.`);
+
+  el.innerHTML = `
+    <div class="result-badge">
+      <div class="skin-label">Your Assessment is Ready</div>
+      <div class="skin-type">${r.greeting}</div>
+    </div>
+
+    <div class="result-section">
+      <h3>Your Skin Profile</h3>
+      <p>${r.skin_profile}</p>
+    </div>
+
+    <div class="result-section">
+      <h3>Recommended Treatments</h3>
+      <p style="margin-bottom:10px">${r.why}</p>
+      <div class="services-list">${serviceTags}</div>
+    </div>
+
+    <div class="result-section">
+      <h3>Home Care Tips</h3>
+      <ul>${tips}</ul>
+    </div>
+
+    <div class="cta-block">
+      <h3>Ready to get started?</h3>
+      <p>${r.urgency}</p>
+      <a class="btn-whatsapp" href="https://wa.me/27836241836?text=${waMsg}" target="_blank">📲 Book on WhatsApp</a>
+      <button class="btn-restart" onclick="restartQuiz()">Take the assessment again</button>
+    </div>
+
+    <p class="disclaimer">This assessment is for informational purposes only and does not constitute medical advice. Please consult Dr Kholiwe Sangweni for a professional diagnosis and treatment plan.</p>
+  `;
+}
+
+function showFallback() {
+  document.getElementById('loading').style.display = 'none';
+  const el = document.getElementById('result');
+  el.style.display = 'block';
+  el.innerHTML = `
+    <div class="result-section" style="text-align:center; padding:40px 20px">
+      <h3>Something went wrong</h3>
+      <p style="margin:12px 0">We couldn't generate your results right now. Please contact us directly.</p>
+      <a class="btn-primary" href="https://wa.me/27836241836" target="_blank" style="display:inline-block; text-decoration:none; margin-top:16px">Contact Dr Kholiwe</a>
+    </div>
+  `;
+}
+
+function restartQuiz() {
+  current = 0;
+  answers = {};
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('intro').style.display = 'block';
+  document.getElementById('progressFill').style.width = '0%';
+}
+</script>
+</body>
+</html>
